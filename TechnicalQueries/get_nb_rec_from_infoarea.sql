@@ -1,25 +1,23 @@
-create or replace procedure PROCEDURE0001 (
-	in i__infoarea nvarchar(20),
-    out o__result table (
-        adso nvarchar(30), nb_rec bigint
-    )
+CREATE OR REPLACE PROCEDURE procedure_ (
+	IN INFOAREA NVARCHAR(20),
+  OUT RESULT TABLE (ADSO NVARCHAR(30), NB_REC BIGINT)
 )
-language sqlscript sql security invoker as begin
-    declare l_v_query nclob;
-    select STRING_AGG(
-       'select ''' || adsonm ||
-       ''' as ADSO, count(*) as NB_REC from "SAPHANADB"."/BIC/A' || adsonm || '7"',
-       ' union all '
-    )
-    into l_v_query
-    from SAPHANADB.RSOADSO
-    where objvers = 'A' and infoarea = i__infoarea;
+LANGUAGE SQLSCRIPT SQL SECURITY INVOKER AS BEGIN
+	DECLARE L_V_QUERY NCLOB;
+	SELECT STRING_AGG(
+		'SELECT ''' || ADSONM ||
+		''' AS ADSO, COUNT(*) AS NB_REC FROM "SAPHANADB"."/BIC/A' || ADSONM || '7"',
+		' UNION ALL '
+	)
+	INTO L_V_QUERY
+	FROM SAPHANADB.RSOADSO
+	WHERE OBJVERS = 'A' AND INFOAREA = :INFOAREA;
 
-    if l_v_query is null then
-        result = select '' as adso, cast(0 as bigint) as nb_rec from dummy where 1 = 0;
-    else
-        execute immediate :l_v_query into o__result;
-    end if;
-end;
+	IF L_V_QUERY IS NULL THEN
+			RESULT = SELECT '' AS ADSO, CAST(0 AS BIGINT) AS NB_REC FROM DUMMY WHERE 1 = 0;
+	ELSE
+			EXECUTE IMMEDIATE :L_V_QUERY INTO :RESULT;
+	END IF;
+END;
 
-call PROCEDURE0001('ZZ_TEST', ?);
+CALL procedure_('ZZ_TEST', ?);

@@ -1,46 +1,26 @@
-CREATE OR REPLACE PROCEDURE get_query_element_from_transport_requests_1_0(
-	IN v___trkorr	NVARCHAR(10),
-	IN v___matnr	NVARCHAR(40)
+CREATE OR REPLACE PROCEDURE procedure_(
+	IN TRKORR	NVARCHAR(10), IN MATNR NVARCHAR(40)
 )
-LANGUAGE sqlscript sql security invoker AS
+LANGUAGE SQLSCRIPT SQL SECURITY INVOKER AS
 BEGIN
-	query_element =
-		SELECT 	eltuid		,
-				langu       ,
-				line_count  ,
-				objvers     ,
-				txtlg       ,
-				txtsh
-		FROM saphanadb.rszelttxt
-		WHERE 	objvers = 'A';
+	_QueryElement =
+		SELECT 	
+			ELTUID, LANGU, LINE_COUNT, OBJVERS, TXTLG, TXTSH
+		FROM SAPHANADB.RSZELTTXT
+		WHERE OBJVERS = 'a';
 	
-	transport_request_element =
-		SELECT 	as4pos		,
-				trkorr      ,
-				activity    ,
-				gennum      ,
-				lang        ,
-				lockflag    ,
-				object      ,
-				objfunc     ,
-				obj_name    ,
-				pgmid
-		FROM saphanadb.e071
-		WHERE trkorr = v___trkorr;
+	_TransportRequestElement =
+		SELECT 	
+			AS4POS, TRKORR, ACTIVITY, GENNUM, LANG, LOCKFLAG,
+			OBJECT, OBJFUNC, OBJ_NAME, PGMID
+		FROM SAPHANADB.E071
+		WHERE TRKORR = :TRKORR;
 		
-	SELECT 	a.trkorr		,
-			a.as4pos        ,
-			a.lockflag      ,
-			a.lang          ,
-			a.obj_name      ,
-			a.object        ,
-			a.objfunc       ,
-			b.eltuid        ,
-			b.langu         ,
-			b.txtlg         ,
-			b.txtsh
-	FROM :transport_request_element a 
-	INNER JOIN :query_element b ON a.obj_name = b.eltuid;
+	SELECT 	
+		a.TRKORR, a.AS4POS, a.LOCKFLAG, a.LANG, a.OBJ_NAME, a.OBJECT,
+		a.OBJFUNC, b.ELTUID, b.LANGU, b.TXTLG, b.TXTSH
+	FROM :_TransportRequestElement a
+	INNER JOIN :_QueryElement b ON a.OBJ_NAME = b.ELTUID;
 END;
 
-CALL get_query_element_from_transport_requests_1_0('HBDK909217', '');
+CALL procedure_('HBDK909217', '');

@@ -1,64 +1,66 @@
-create or replace procedure PROCEDURE0001(
-	in i__chain nvarchar(40), in i__type nvarchar(20)
+CREATE OR REPLACE PROCEDURE procedure_(
+	IN PROCESS_CHAIN NVARCHAR(40), IN TYPE_ NVARCHAR(20), INT SYSTSOURCE NVARCHAR(20)
 )
-language sqlscript sql security invoker as begin
-	_ProcessChain = 
-		select chain_id, variante
-		from SAPHANADB.RSPCCHAIN
-		where (chain_id = :i__chain or :i__chain = '') 	
-		and   type = :i__type 
-		and   objvers	= 'A';
-	select '_ProcessChain', * from :_ProcessChain;
-		
-	_DataTransferProcess =
-		select	dtp,
-				substring_regexpr('^[^ ]+' in src) as source,
-				substring_regexpr('[^ ]+$' in src) as systsource,
-				srctp 	as srctp,
-				tgt 	as target,
-				tgttp	as tgttp
-		from SAPHANADB.RSBKDTP
-		where objvers = 'A';
-    select '_DataTransferProcess', * from :_DataTransferProcess where dtp in (select distinct variante from :_ProcessChain);	
-		
-	_ADataStoreObject = 
-		select 	adsonm			,
-				activate_data	,
-				write_changelog	,
-				unique_records	,
-				direct_update	,
-				cubedeltaonly
-		from SAPHANADB.RSOADSO
-		where objvers 	= 'A';
-	
-	select '_ADataStoreObject', * from :_ADataStoreObject;
-	
-	var_out = 
-		select 	a.chain_id  process_chain,
-		        b.systsource,
-		        a.variante	dtp	,
-				b.target	target,
-				case
-				    when b.tgttp = 'ADSO' then 
-        				case 
-        					when (c.activate_data = 'X' and cubedeltaonly = 'X')	then 'Adso DataMart'
-        					when (c.activate_data = ''	and c.write_changelog = '')	then 'Adso Staging'
-        					when (c.direct_update = 'X')							then 'Adso DirectUpdate'
-        					else 'Adso Standart'
-        				end
-        			when b.tgttp = 'IOBJT' then 'InfoObjet Text'
-        			when b.tgttp = 'IOBJA' then 'InfoObjet Attr'
-        			when b.tgttp = 'DTASRC' then 'Datasource'
-        		end as target_type,
-				coalesce(c.activate_data, '') 	as activate_data,	
-				coalesce(c.write_changelog, '') as write_changelog,
-				coalesce(c.unique_records, '') 	as unique_records,
-				coalesce(c.direct_update, '') 	as direct_update,
-				coalesce(c.cubedeltaonly, '') 	as cubedeltaonly
-		from :_ProcessChain a
-		left join :_DataTransferProcess b 	on a.variante = b.dtp
-		left join :_ADataStoreObject c 		on b.target = c.adsonm;
-	
-	select * from :var_out where systsource = 'PIDY-PRD' order by process_chain;
-end;
-call PROCEDURE0001('', 'DTP_LOAD');
+LANGUAGE SQLSCRIPT SQL SECURITY INVOKER AS BEGIN
+ _ProcessChain = 
+	SELECT CHAIN_ID, VARIANTE
+	FROM SAPHANADB.RSPCCHAIN
+	WHERE (CHAIN_ID = :PROCESS_CHAIN OR :PROCESS_CHAIN = '') 
+	AND TYPE = :TYPE_ 
+	AND OBJVERS = 'a';
+	SELECT ' _ProcessChain', * FROM : _ProcessChain;
+
+ _DataTransferProcess =
+	SELECT 
+		DTP AS DTP,
+		SUBSTRING_REGEXPR('^[^ ]+' IN SRC) AS SOURCE,
+		SUBSTRING_REGEXPR('[^ ]+$' IN SRC) AS SYSTSOURCE,
+		SRCTP AS SRCTP,
+		TGT AS TARGET,
+		TGTTP AS TGTTP
+	FROM SAPHANADB.RSBKDTP
+	WHERE OBJVERS = 'a';
+
+SELECT ' _DataTransferProcess', * FROM : _DataTransferProcess 
+WHERE DTP IN (SELECT DISTINCT VARIANTE FROM : _ProcessChain); 
+
+ _DataStoreObject = 
+	SELECT 
+		ADSONM, ACTIVATE_DATA, WRITE_CHANGELOG,
+		UNIQUE_RECORDS, DIRECT_UPDATE, CUBEDELTAONLY
+	FROM SAPHANADB.RSOADSO
+	WHERE OBJVERS = 'a';
+
+SELECT ' _DataStoreObject', * FROM : _DataStoreObject;
+
+var_out = 
+	SELECT 
+		a.CHAIN_ID PROCESS_CHAIN,
+		b.SYSTSOURCE,
+		a.VARIANTE DTP,
+		b.TARGET TARGET,
+		CASE
+			WHEN b.TGTTP = 'ADSO' THEN 
+			CASE 
+				WHEN (c.ACTIVATE_DATA = 'X' AND CUBEDELTAONLY = 'X') THEN 'DataMart'
+				WHEN (c.ACTIVATE_DATA = '' AND c.WRITE_CHANGELOG = '') THEN 'Staging'
+				WHEN (c.DIRECT_UPDATE = 'X')  THEN 'DirectUpdate'
+				ELSE 'Standart'
+			END
+			WHEN b.TGTTP = 'IOBJT' THEN 'INFOOBJET TEXT'
+			WHEN b.TGTTP = 'IOBJA' THEN 'INFOOBJET ATTR'
+			WHEN b.TGTTP = 'DTASRC' THEN 'DATASOURCE'
+		END AS TARGET_TYPE,
+		COALESCE(c.ACTIVATE_DATA, '') AS ACTIVATE_DATA, 
+		COALESCE(c.WRITE_CHANGELOG, '') AS WRITE_CHANGELOG,
+		COALESCE(c.UNIQUE_RECORDS, '') AS UNIQUE_RECORDS,
+		COALESCE(c.DIRECT_UPDATE, '') AS DIRECT_UPDATE,
+		COALESCE(c.CUBEDELTAONLY, '') AS CUBEDELTAONLY
+	FROM : _ProcessChain a
+	LEFT JOIN : _DataTransferProcess b ON a.VARIANTE = b.DTP
+	LEFT JOIN : _DataStoreObject c ON b.TARGET = c.ADSONM;
+
+SELECT * FROM :var_out WHERE SYSTSOURCE = :SYSTSOURCE ORDER BY PROCESS_CHAIN;
+END;
+
+CALL procedure_('', 'DTP_LOAD', '');
