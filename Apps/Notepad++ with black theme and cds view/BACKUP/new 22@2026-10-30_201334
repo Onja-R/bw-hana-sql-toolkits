@@ -1,0 +1,221 @@
+Activation des objets du type InfoObjet
+Contrôle des objets du type InfoObjet
+Contrôle de InfoObjet GREPRES
+Vue de colonne de caract. 0BPARTNER est générée à nv. lors de l'activation.
+Vue de colonne de caract. 0SALES_GRP est générée à nv. lors de l'activation.
+Vue de colonne de caract. 0SALES_OFF est générée à nv. lors de l'activation.
+Vue de colonne de caract. CCIALIT est générée à nv. lors de l'activation.
+Vue de colonne de caract. CCIALPY est générée à nv. lors de l'activation.
+Vue de colonne de caract. CCIALVI est générée à nv. lors de l'activation.
+Vue de colonne de caract. MCLTVENTE est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DFACTVTC est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. YFACTVTE est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DFACTVTE est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. BBVFACLOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DFACTLOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. YBVFACLOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DDWVTTEST est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. WBUDJDXBV est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. ABUDJDXBV est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DDWVTLOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DDWVTFACA est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DDWVTFACT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DDWVTFACJ est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. BDWFACLOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DDFI01MSN est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. ZDFI01MSN est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. YDFI01MSN est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. BFICA3LOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DFICA3LOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. BFICA4LOT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DITVTFACT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DPYCE1OCC est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DPYCE1OC1 est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DITBUDGET est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. WPYBUDGET est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. ABUDJDXPY est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. WBUDJDXPY est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. BITVTFACT est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. CDWVTFACA est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. CBUDJDXPY est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. CDWVTLOT est générée à nv. lors de l'activation.
+Modification InfoObjet GREPRES entraîne désactivation InfoProvider / obj. ODS
+InfoObjet GREPRES : Type de données est passé de CHAR à NUMC
+InfoProvider ABUDJDXBV désactivé lors de l'activation
+InfoProvider ABUDJDXPY désactivé lors de l'activation
+InfoProvider BBVFACLOT désactivé lors de l'activation
+InfoProvider BDWFACLOT désactivé lors de l'activation
+InfoProvider BFICA3LOT désactivé lors de l'activation
+InfoProvider BFICA4LOT désactivé lors de l'activation
+InfoProvider BITVTFACT désactivé lors de l'activation
+InfoProvider CBUDJDXPY désactivé lors de l'activation
+InfoProvider CDWVTFACA désactivé lors de l'activation
+InfoProvider CDWVTLOT désactivé lors de l'activation
+InfoProvider DDFI01MSN désactivé lors de l'activation
+InfoProvider DDWVTFACA désactivé lors de l'activation
+InfoProvider DDWVTFACJ désactivé lors de l'activation
+InfoProvider DDWVTFACT désactivé lors de l'activation
+InfoProvider DDWVTLOT désactivé lors de l'activation
+InfoProvider DDWVTTEST désactivé lors de l'activation
+InfoProvider DFACTLOT désactivé lors de l'activation
+InfoProvider DFACTVTC désactivé lors de l'activation
+InfoProvider DFACTVTE désactivé lors de l'activation
+InfoProvider DFICA3LOT désactivé lors de l'activation
+InfoProvider DITBUDGET désactivé lors de l'activation
+InfoProvider DITVTFACT désactivé lors de l'activation
+InfoProvider DPYCE1OC1 désactivé lors de l'activation
+InfoProvider DPYCE1OCC désactivé lors de l'activation
+InfoProvider WBUDJDXBV désactivé lors de l'activation
+InfoProvider WBUDJDXPY désactivé lors de l'activation
+InfoProvider WPYBUDGET désactivé lors de l'activation
+InfoProvider YBVFACLOT désactivé lors de l'activation
+InfoProvider YDFI01MSN désactivé lors de l'activation
+InfoProvider YFACTVTE désactivé lors de l'activation
+InfoProvider ZDFI01MSN désactivé lors de l'activation
+L'activation a les répercussions suivantes sur les transformations :
+La transformation 004EC2UZW51CQKHRQW1KR2BPA88J4IPS est définie sur "Inactif".
+La transformation 00A60RPRF6546NPBM3V3O0231TPXNDDG est définie sur "Inactif".
+La transformation 00BM9IHMMK9YGXLTF7HOXXCGCLUKE0D3 est définie sur "Inactif".
+La transformation 00GPQEQ7G5JJZ77FYTN3TWOXUPSAHKM8 est définie sur "Inactif".
+La transformation 00KSGH49NRFQAQ5GQATXLH93O06TLCTY est définie sur "Inactif".
+La transformation 00WZJY44U735RVHILCABUARXAXSA5IH8 est définie sur "Inactif".
+La transformation 017WA9TW324R64RXWQ7JLA7GN9JRQ78O est définie sur "Inactif".
+La transformation 01BCDF0I1HKD7JB2OAPRY28QT017TGVG est définie sur "Inactif".
+La transformation 01CPU3FB1WEC8LL8H1NP9WVYJBNJ4QCW est définie sur "Inactif".
+La transformation 01KPGV6GGZSBH2P5E4KK211LUZ0Q3UWN est définie sur "Inactif".
+La transformation 01YF9RD1Z8WD2QQGWQT418UO10N9QT3V est définie sur "Inactif".
+La transformation 026Q5Y4QL2Z067JJPPOKK0B5VYCA6RK3 est définie sur "Inactif".
+La transformation 02OBVAAVUSB6ZQBNFWIJVO7KW0N2SBKR est définie sur "Inactif".
+La transformation 02R02DCUZ3NB6W7YL9IBBBFMROQGSJA1 est définie sur "Inactif".
+La transformation 02TDTSQ4ZF0D31I8UBPREJII4ZACORPM est définie sur "Inactif".
+La transformation 03TFPULN5VX13QBBDLPURYMBRGLOV6LV est définie sur "Inactif".
+La transformation 04D1WABI8F14HOKIHH8S139HCZI946UC est définie sur "Inactif".
+La transformation 05KZ4EJE8UF39R01MZO42I7HAPYLTHX2 est définie sur "Inactif".
+La transformation 05LFACJC7NUKTJPBRWNGRWZ4M1F6NBCU est définie sur "Inactif".
+La transformation 0627HM5LKQ5H68XJ1W45TX7E1G04O4S5 est définie sur "Inactif".
+La transformation 06OSTKXSLQ9ZTMAGRGE1SV20138SXGEA est définie sur "Inactif".
+La transformation 06U7KWKNYRX7R2WC8CYRTF8DNIS9D5NG est définie sur "Inactif".
+La transformation 06YD5NQBPNQ7UUAZL1PHJMOMSR2OA4L7 est définie sur "Inactif".
+La transformation 07L457BDLHI8MOEB824759PAD3664CJM est définie sur "Inactif".
+La transformation 07PMQEVR08FVLR6Z508T1G0R111D48OA est définie sur "Inactif".
+La transformation 07SI1WFS5N1W7SRMQ2FUFND73JLYSRTC est définie sur "Inactif".
+La transformation 08A9397F7G4S7KIJPSNICJM2CFFBG3Y5 est définie sur "Inactif".
+La transformation 08M1IF4GBP5H4408N4C640SON9JS5CAV est définie sur "Inactif".
+La transformation 08NVQY4B92IQCTWNBH1V6CAVV5UFUWDF est définie sur "Inactif".
+La transformation 08Z42K6IW1XQL9KE1XM24OHKVU1S1YPD est définie sur "Inactif".
+La transformation 097YY9PO1IIS144T7GUDOINP09HS50T2 est définie sur "Inactif".
+La transformation 09N6KPM1H9QC9AG90NP1KXBB41PH24EU est définie sur "Inactif".
+La transformation 09T4NZCJSYPJZQ7NFTHWOJIJMKPCA1W8 est définie sur "Inactif".
+La transformation 0ACU81SUCP7AU8AFSL8EP47D7FMY389Z est définie sur "Inactif".
+La transformation 0AGGPBRGDBP6UE7GDP2RM8T9K1QLIEJ1 est définie sur "Inactif".
+La transformation 0ATAV1S1XHZ1ICI22QTAUH8CPSR84WCP est définie sur "Inactif".
+La transformation 0CPKRG2W2DDD2ZIIRCAVT1UL0ZV8O3QG est définie sur "Inactif".
+La transformation 0CVPMXBUEHJD25P1REC40EJM206OKPWR est définie sur "Inactif".
+La transformation 0CZG09F17BUMOECJXL3JM5HVXTK4YBQO est définie sur "Inactif".
+La transformation 0DF4AEM15SO63T5FJ9B8SV88B7TRZTF8 est définie sur "Inactif".
+La transformation 0EA14XGRBY671XZ4JBYAB4HHH316E3NQ est définie sur "Inactif".
+La transformation 0F4C1OPO7DJX5R57I97D1BZGDZ1TPRST est définie sur "Inactif".
+La transformation 0GURQYI6ELCCQX2X09A4LX5BXMJBGY19 est définie sur "Inactif".
+La transformation 0J33LDT6263TQ2N8SNVQUOWX11T1PO4X est définie sur "Inactif".
+La transformation 0J6K96A2A1M7D9OJ7KLJDTKVVXYU3YVE est définie sur "Inactif".
+La transformation 0JPDH8PPV13YMMXLZ8BXWXG0E7U4G03M est définie sur "Inactif".
+La transformation 0JQ3ZG67C0C0A6ZGLVJWGJ21THM48H62 est définie sur "Inactif".
+La transformation 0KTWEL7X13MCMGRU1491HJANT3DUHB3V est définie sur "Inactif".
+La transformation 0NASTRUL90AW9CHQISHMQQTVP2CQT7Q6 est définie sur "Inactif".
+La transformation 0NYRHK4WPYARTWYH4R0V39TDMW31Q8NF est définie sur "Inactif".
+La transformation 0O1JEJCGDQPTI9O7MUTZ0LIOZHP8LNX1 est définie sur "Inactif".
+La transformation 0O87TRSS16DNF2L232CILLMCCRHUVS6P est définie sur "Inactif".
+La transformation 0OE64ITI812XDD4UP3Y365420EVRKK17 est définie sur "Inactif".
+La transformation 0P91W9O2Q8TKB66337NV91T1HC23FFSY est définie sur "Inactif".
+La transformation 0PG8Z5J0IJ948T10AVX2W5YFAZ62KZVC est définie sur "Inactif".
+La transformation 0PV6ZDVMAUZKNSKXA6EG8EYYEJG4L7PT est définie sur "Inactif".
+La transformation 0Q5TXY5LC0D597AV5FMD8X5L3POIV65Y est définie sur "Inactif".
+La transformation 0Q87QE0CEL7673Z8LQ5V1WW4R6WRLINE est définie sur "Inactif".
+La transformation 0QNTJZLN2381K5KAEYKFIZ2ZHYH0HYW4 est définie sur "Inactif".
+La transformation 0S50FEOXDY1JYLDEOALUENGBQPKQK2GI est définie sur "Inactif".
+La transformation 0SJ9L2AAOI939FOJ7OBHWG1U281FI099 est définie sur "Inactif".
+La transformation 0SR8YFRD54QKH0U93M0K0TR964ROP0OS est définie sur "Inactif".
+Le statut de génération de la transformation 004EC2UZW51CQKHRQW1KR2BPA88J4IPS est réinitialisé.
+Le statut de génération de la transformation 00A60RPRF6546NPBM3V3O0231TPXNDDG est réinitialisé.
+Le statut de génération de la transformation 00BM9IHMMK9YGXLTF7HOXXCGCLUKE0D3 est réinitialisé.
+Le statut de génération de la transformation 00GPQEQ7G5JJZ77FYTN3TWOXUPSAHKM8 est réinitialisé.
+Le statut de génération de la transformation 00KSGH49NRFQAQ5GQATXLH93O06TLCTY est réinitialisé.
+Le statut de génération de la transformation 00WZJY44U735RVHILCABUARXAXSA5IH8 est réinitialisé.
+Le statut de génération de la transformation 017WA9TW324R64RXWQ7JLA7GN9JRQ78O est réinitialisé.
+Le statut de génération de la transformation 01BCDF0I1HKD7JB2OAPRY28QT017TGVG est réinitialisé.
+Le statut de génération de la transformation 01CPU3FB1WEC8LL8H1NP9WVYJBNJ4QCW est réinitialisé.
+Le statut de génération de la transformation 01KPGV6GGZSBH2P5E4KK211LUZ0Q3UWN est réinitialisé.
+Le statut de génération de la transformation 01YF9RD1Z8WD2QQGWQT418UO10N9QT3V est réinitialisé.
+Le statut de génération de la transformation 026Q5Y4QL2Z067JJPPOKK0B5VYCA6RK3 est réinitialisé.
+Le statut de génération de la transformation 02OBVAAVUSB6ZQBNFWIJVO7KW0N2SBKR est réinitialisé.
+Le statut de génération de la transformation 02R02DCUZ3NB6W7YL9IBBBFMROQGSJA1 est réinitialisé.
+Le statut de génération de la transformation 02TDTSQ4ZF0D31I8UBPREJII4ZACORPM est réinitialisé.
+Le statut de génération de la transformation 03TFPULN5VX13QBBDLPURYMBRGLOV6LV est réinitialisé.
+Le statut de génération de la transformation 04D1WABI8F14HOKIHH8S139HCZI946UC est réinitialisé.
+Le statut de génération de la transformation 05KZ4EJE8UF39R01MZO42I7HAPYLTHX2 est réinitialisé.
+Le statut de génération de la transformation 05LFACJC7NUKTJPBRWNGRWZ4M1F6NBCU est réinitialisé.
+Le statut de génération de la transformation 0627HM5LKQ5H68XJ1W45TX7E1G04O4S5 est réinitialisé.
+Le statut de génération de la transformation 06OSTKXSLQ9ZTMAGRGE1SV20138SXGEA est réinitialisé.
+Le statut de génération de la transformation 06U7KWKNYRX7R2WC8CYRTF8DNIS9D5NG est réinitialisé.
+Le statut de génération de la transformation 06YD5NQBPNQ7UUAZL1PHJMOMSR2OA4L7 est réinitialisé.
+Le statut de génération de la transformation 07L457BDLHI8MOEB824759PAD3664CJM est réinitialisé.
+Le statut de génération de la transformation 07PMQEVR08FVLR6Z508T1G0R111D48OA est réinitialisé.
+Le statut de génération de la transformation 07SI1WFS5N1W7SRMQ2FUFND73JLYSRTC est réinitialisé.
+Le statut de génération de la transformation 08A9397F7G4S7KIJPSNICJM2CFFBG3Y5 est réinitialisé.
+Le statut de génération de la transformation 08M1IF4GBP5H4408N4C640SON9JS5CAV est réinitialisé.
+Le statut de génération de la transformation 08NVQY4B92IQCTWNBH1V6CAVV5UFUWDF est réinitialisé.
+Le statut de génération de la transformation 08Z42K6IW1XQL9KE1XM24OHKVU1S1YPD est réinitialisé.
+Le statut de génération de la transformation 097YY9PO1IIS144T7GUDOINP09HS50T2 est réinitialisé.
+Le statut de génération de la transformation 09N6KPM1H9QC9AG90NP1KXBB41PH24EU est réinitialisé.
+Le statut de génération de la transformation 09T4NZCJSYPJZQ7NFTHWOJIJMKPCA1W8 est réinitialisé.
+Le statut de génération de la transformation 0ACU81SUCP7AU8AFSL8EP47D7FMY389Z est réinitialisé.
+Le statut de génération de la transformation 0AGGPBRGDBP6UE7GDP2RM8T9K1QLIEJ1 est réinitialisé.
+Le statut de génération de la transformation 0ATAV1S1XHZ1ICI22QTAUH8CPSR84WCP est réinitialisé.
+Le statut de génération de la transformation 0CPKRG2W2DDD2ZIIRCAVT1UL0ZV8O3QG est réinitialisé.
+Le statut de génération de la transformation 0CVPMXBUEHJD25P1REC40EJM206OKPWR est réinitialisé.
+Le statut de génération de la transformation 0CZG09F17BUMOECJXL3JM5HVXTK4YBQO est réinitialisé.
+Le statut de génération de la transformation 0DF4AEM15SO63T5FJ9B8SV88B7TRZTF8 est réinitialisé.
+Le statut de génération de la transformation 0EA14XGRBY671XZ4JBYAB4HHH316E3NQ est réinitialisé.
+Le statut de génération de la transformation 0F4C1OPO7DJX5R57I97D1BZGDZ1TPRST est réinitialisé.
+Le statut de génération de la transformation 0GURQYI6ELCCQX2X09A4LX5BXMJBGY19 est réinitialisé.
+Le statut de génération de la transformation 0J33LDT6263TQ2N8SNVQUOWX11T1PO4X est réinitialisé.
+Le statut de génération de la transformation 0J6K96A2A1M7D9OJ7KLJDTKVVXYU3YVE est réinitialisé.
+Le statut de génération de la transformation 0JPDH8PPV13YMMXLZ8BXWXG0E7U4G03M est réinitialisé.
+Le statut de génération de la transformation 0JQ3ZG67C0C0A6ZGLVJWGJ21THM48H62 est réinitialisé.
+Le statut de génération de la transformation 0KTWEL7X13MCMGRU1491HJANT3DUHB3V est réinitialisé.
+Le statut de génération de la transformation 0NASTRUL90AW9CHQISHMQQTVP2CQT7Q6 est réinitialisé.
+Le statut de génération de la transformation 0NYRHK4WPYARTWYH4R0V39TDMW31Q8NF est réinitialisé.
+Le statut de génération de la transformation 0O1JEJCGDQPTI9O7MUTZ0LIOZHP8LNX1 est réinitialisé.
+Le statut de génération de la transformation 0O87TRSS16DNF2L232CILLMCCRHUVS6P est réinitialisé.
+Le statut de génération de la transformation 0OE64ITI812XDD4UP3Y365420EVRKK17 est réinitialisé.
+Le statut de génération de la transformation 0P91W9O2Q8TKB66337NV91T1HC23FFSY est réinitialisé.
+Le statut de génération de la transformation 0PG8Z5J0IJ948T10AVX2W5YFAZ62KZVC est réinitialisé.
+Le statut de génération de la transformation 0PV6ZDVMAUZKNSKXA6EG8EYYEJG4L7PT est réinitialisé.
+Le statut de génération de la transformation 0Q5TXY5LC0D597AV5FMD8X5L3POIV65Y est réinitialisé.
+Le statut de génération de la transformation 0Q87QE0CEL7673Z8LQ5V1WW4R6WRLINE est réinitialisé.
+Le statut de génération de la transformation 0QNTJZLN2381K5KAEYKFIZ2ZHYH0HYW4 est réinitialisé.
+Le statut de génération de la transformation 0S50FEOXDY1JYLDEOALUENGBQPKQK2GI est réinitialisé.
+Le statut de génération de la transformation 0SJ9L2AAOI939FOJ7OBHWG1U281FI099 est réinitialisé.
+Le statut de génération de la transformation 0SR8YFRD54QKH0U93M0K0TR964ROP0OS est réinitialisé.
+Vue de colonne de l'InfoProv. C_VENTESCP est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. DDWVTFACC est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. R_SD_LOTAGE est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. C_VENTES_02 est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. C_MARGES_02 est générée à nv. lors de l'activation.
+Vue de colonne de l'InfoProv. C_VENTES est générée à nv. lors de l'activation.
+Modification InfoObjet GREPRES entraîne désactivation InfoProvider / obj. ODS
+InfoObjet GREPRES : Exit de conversion est passé de ALPHA à
+InfoObjet GREPRES : Type de données est passé de CHAR à NUMC
+InfoProvider C_MARGES_02 désactivé lors de l'activation
+InfoProvider C_VENTES désactivé lors de l'activation
+InfoProvider C_VENTESCP désactivé lors de l'activation
+InfoProvider C_VENTES_02 désactivé lors de l'activation
+InfoProvider DDWVTFACC désactivé lors de l'activation
+InfoProvider R_SD_LOTAGE désactivé lors de l'activation
+La caract. GREPRES : le type de date est passé de CHAR à NUMC.
+Routine de conversion ALPHA supprimée ---> prendre texte descrip. en compte
+Caractéristique GREPRES modification de la routine de conversion en
+Table des données de base /BIC/PGREPRES contient des données : la caract. GREPRES ne peut être activée.
+Table SID /BIC/SGREPRES contient des données : la caract. GREPRES ne peut être activée.
+Table des textes /BIC/TGREPRES contient des données : la caract. GREPRES ne peut être activée.
+Sauvegarde des objets du type InfoObjet

@@ -1,0 +1,243 @@
+<NotepadPlus>
+    <UserLang name="ABAP CDS" ext="ddl ddls cds" udlVersion="2.1">
+        <Settings>
+            <Global caseIgnored="yes" allowFoldOfComments="yes" foldCompact="no" forcePureLC="1" decimalSeparator="0" />
+            <Prefix Keywords1="yes" Keywords2="no" Keywords3="no" Keywords4="no" Keywords5="no" Keywords6="no" Keywords7="no" Keywords8="no" />
+        </Settings>
+
+        <KeywordLists>
+
+            <Keywords name="Comments">00// 01/* 02*/ 03-- 04((EOL))</Keywords>
+
+            <Keywords name="Operators1">( ) , . : = + - * / { } [ ]</Keywords>
+
+            <Keywords name="Folders in code2, open"></Keywords>
+
+            <Keywords name="Folders in code2, close"></Keywords>
+
+            <!-- Annotations -->
+            <Keywords name="Keywords1">
+				@API
+				@AbapCatalog
+				@AccessControl
+				@ClientHandling
+				@Consumption
+				@DefaultAggregation
+				@EndUserText
+				@Environment
+				@MappingRole
+				@Metadata
+				@ObjectModel
+				@OData
+				@Search
+				@Semantics
+				@UI
+				@VDM
+				@Analytics
+				@AnalyticsDetails
+				@ObjectModel.text.element
+				@ObjectModel.representativeKey
+				@ObjectModel.foreignKey.association
+				@Consumption.valueHelpDefinition
+				@Consumption.filter
+				@Consumption.hidden
+				@UI.lineItem
+				@UI.identification
+				@UI.selectionField
+				@UI.fieldGroup
+				@UI.facet
+				@UI.headerInfo
+				@UI.presentationVariant
+				@Semantics.amount.currencyCode
+				@Semantics.currencyCode
+				@Semantics.quantity.unitOfMeasure
+				@Semantics.unitOfMeasure
+				$projection
+            </Keywords>
+
+            <!-- CDS -->
+            <Keywords name="Keywords2">
+				abstract
+				all
+				and
+				as
+				asc
+				association
+				by
+				case
+				cast
+				child
+				composition
+				define
+				desc
+				distinct
+				else
+				end
+				entity
+				extend
+				from
+				group
+				having
+				inner
+				join
+				key
+				left
+				lpad
+				many
+				on
+				one
+				order
+				outer
+				parameters
+				parent
+				projection
+				provider
+				redirected
+				right
+				root
+				select
+				then
+				to
+				union
+				virtual
+				view
+				when
+				where
+				with
+            </Keywords>
+
+            <!-- SQL CDS -->
+            <Keywords name="Keywords3">
+				sum
+				avg
+				min
+				max
+				count
+				substring
+				concat
+				coalesce
+				upper
+				lower
+				round
+				division
+				mod
+            </Keywords>
+
+            <Keywords name="Keywords4">
+				sqlViewName
+				preserveKey
+				compiler
+				compareFilter
+				authorizationCheck
+				personalData
+				blocking
+				usageType
+				sizeCategory
+				serviceQuality
+				dataClass
+				private
+				viewType
+				type
+				contract
+				preserving
+				hidden
+				status
+				successor
+				lifecycle
+				unitOfMeasure
+				quantity
+				label
+				algorithm
+				element
+				releaseState
+				calendar
+				yearWeek
+				yearMonth
+				yearQuarter
+				year
+				quarter
+				month
+				week
+				dayOfYear
+				amount
+				currencyCode
+			</Keywords>
+            <Keywords name="Keywords5">
+				true
+				false
+				#CHECK
+				#BLOCKED_DATA_EXCLUDED
+				#XXL
+				#A
+				#TRANSACTIONAL
+				#SESSION_VARIABLE
+				#BASIC
+				#SAP_INTERNAL_API
+				#NONE
+				#DEPRECATED
+			</Keywords>
+            <Keywords name="Keywords6"></Keywords>
+            <Keywords name="Keywords7"></Keywords>
+            <Keywords name="Keywords8"></Keywords>
+
+            <Keywords name="Delimiters">
+00' 01 02' 03` 04 05` 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+            </Keywords>
+
+        </KeywordLists>
+
+        <Styles>
+
+            <WordsStyle name="DEFAULT" fgColor="F1F2F3" bgColor="1E1E1E" fontStyle="0" />
+
+            <WordsStyle name="COMMENTS" fgColor="808080" bgColor="1E1E1E" fontStyle="3" />
+            <WordsStyle name="LINE COMMENTS" fgColor="808080" bgColor="1E1E1E" fontStyle="3" />
+
+            <WordsStyle name="NUMBERS"
+                        fgColor="EBF527"
+                        bgColor="1E1E1E"
+                        fontStyle="0" />
+
+            <!-- Annotations -->
+            <WordsStyle name="KEYWORDS1"
+                        fgColor="E63E9B"
+                        bgColor="1E1E1E"
+                        fontStyle="1" />
+
+            <!-- Syntaxe CDS -->
+            <WordsStyle name="KEYWORDS2"
+                        fgColor="27A9F5"
+                        bgColor="1E1E1E"
+                        fontStyle="1" />
+
+            <!-- Fonctions SQL -->
+            <WordsStyle name="KEYWORDS3"
+                        fgColor="4EC9B0"
+                        bgColor="1E1E1E"
+                        fontStyle="0" />
+			
+			<!-- Annotaions parameters -->
+            <WordsStyle name="KEYWORDS4" 
+						fgColor="E63E9B" 
+						bgColor="1E1E1E" 
+						fontStyle="1" />
+            <WordsStyle name="KEYWORDS5" 
+						fgColor="8E9E9E" 
+						bgColor="1E1E1E" 
+						fontStyle="1" />
+						
+            <WordsStyle name="KEYWORDS6" fgColor="4EC9B0" bgColor="1E1E1E" fontStyle="1" />
+            <WordsStyle name="KEYWORDS7" fgColor="4EC9B0" bgColor="1E1E1E" fontStyle="1" />
+            <WordsStyle name="KEYWORDS8" fgColor="4EC9B0" bgColor="1E1E1E" fontStyle="1" />
+
+            <WordsStyle name="OPERATORS" fgColor="D4D4D4" bgColor="1E1E1E" fontStyle="1" />
+
+            <WordsStyle name="DELIMITERS1"
+                        fgColor="4CCF95"
+                        bgColor="1E1E1E"
+                        fontStyle="3" />
+
+        </Styles>
+
+    </UserLang>
+</NotepadPlus>
