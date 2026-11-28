@@ -1,25 +1,28 @@
-select *
-from SAPHANADB.RSPCLOGCHAIN
-where chain_id = 'BV_META_QUOT' and datum = '20260915';
+SELECT *
+FROM SAPHANADB.RSPCLOGCHAIN
+WHERE CHAIN_ID = 'BV_META_QUOT' AND DATUM = '20260915';
 
-select  _MetaChain.chain_id as "Meta chain",
-        L1.chain_id as "L1 Chain",
-        L1.variante as "L2 Chain",
-        L1.type as "L2 Type",
-        L2.variante as "L3 Chain",
-        L2.type as "L3 Type",
-        L3.variante as "L4 Chain",
-        L3.type as "L4 Type"
-from SAPHANADB.RSPCCHAIN _MetaChain
-left join SAPHANADB.RSPCCHAIN L1 on _MetaChain.variante = L1.chain_id
-left join SAPHANADB.RSPCCHAIN L2 on L1.variante = L2.chain_id
-left join SAPHANADB.RSPCCHAIN L3 on L2.variante = L3.chain_id
+SELECT 
+  _MetaChain.CHAIN_ID AS "META CHAIN",
+  L1.CHAIN_ID AS "L1 CHAIN",
+  L1.VARIANTE AS "L2 CHAIN",
+  L1.TYPE AS "L2 TYPE",
+  L2.VARIANTE AS "L3 CHAIN",
+  L2.TYPE AS "L3 TYPE",
+  L3.VARIANTE AS "L4 CHAIN",
+  L3.TYPE AS "L4 TYPE"
+FROM SAPHANADB.RSPCCHAIN _MetaChain
+LEFT JOIN SAPHANADB.RSPCCHAIN L1 
+  ON _MetaChain.VARIANTE = L1.CHAIN_ID
+  AND L1.OBJVERS = 'A'
+LEFT JOIN SAPHANADB.RSPCCHAIN L2 
+  ON L1.VARIANTE = L2.CHAIN_ID
+  AND L2.OBJVERS = 'A'
+LEFT JOIN SAPHANADB.RSPCCHAIN L3 
+  ON L2.VARIANTE = L3.CHAIN_ID
+  AND L3.OBJVERS = 'A'
+WHERE _MetaChain.CHAIN_ID = 'BV_META_QUOT'
+AND _MetaChain.TYPE = 'CHAIN'
+AND _MetaChain.OBJVERS = 'A';
 
-where _MetaChain.chain_id = 'BV_META_QUOT'
-and   _MetaChain.type = 'CHAIN'
-and   _MetaChain.objvers = 'A'
-and   L1.objvers = 'A'
-and   L2.objvers = 'A'
-and   L3.objvers = 'A';
-
-select * from SAPHANADB.RSPCCHAIN _MetaChain where chain_id = 'BV_META_QUOT';
+SELECT * FROM SAPHANADB.RSPCCHAIN _MetaChain WHERE CHAIN_ID = 'BV_META_QUOT';
