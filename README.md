@@ -1,107 +1,123 @@
 # BW HANA SQL Toolkits
 
-A collection of SQL, regex, and editor utilities for SAP BW on SAP HANA environments.
-The repository includes technical inspection queries for BW process chains and
-transport objects, a PowerShell filename utility, and a prepared Notepad++
-configuration for SQL/CDS editing.
+A practical toolkit for SAP BW and SAP HANA administration, development, and
+analysis. The repository collects reusable SQLScript procedures and queries,
+data-conversion utilities, editor resources, and a portable Notepad++ setup.
 
-## Repository contents
+Its primary purpose is to help developers and administrators inspect SAP BW
+metadata, analyze process chains and transport requests, generate HANA objects,
+convert SAP documentation exports, and work more efficiently in SQL-oriented
+editors.
 
-| Path | Description |
-| --- | --- |
-| [`TechnicalQueries/`](./TechnicalQueries/) | SAP HANA SQLScript procedures and diagnostic queries for BW metadata and process-chain analysis |
-| [`Powershell/`](./Powershell/) | PowerShell utilities |
-| [`Regex/`](./Regex/) | SQL keyword regex definitions |
-| [`Apps/Notepad++ with black theme and cds view/`](./Apps/Notepad++%20with%20black%20theme%20and%20cds%20view/) | Bundled Windows Notepad++ application, plugins, configuration, and editor themes |
+## Repository structure
 
-## Technical SQL queries
-
-The SQL scripts query SAP system tables, so they require access to a SAP HANA
-database containing the relevant BW metadata views and tables.
-
-| File | Purpose |
-| --- | --- |
-| [`get_chain_target_logs.sql`](./TechnicalQueries/get_chain_target_logs.sql) | Retrieves process-chain process logs and associated targets, HCPR objects, environments, and durations |
-| [`get_nb_rec_from_infoarea.sql`](./TechnicalQueries/get_nb_rec_from_infoarea.sql) | Counts active ADSO records for all ADSOs assigned to an InfoArea |
-| [`get_process_chain_hierarchy.sql`](./TechnicalQueries/get_process_chain_hierarchy.sql) | Explores a process-chain hierarchy up to four levels |
-| [`get_query_element_from_tr.sql`](./TechnicalQueries/get_query_element_from_tr.sql) | Maps query elements from a transport request to their text metadata |
-| [`get_target_from_process_chain.sql`](./TechnicalQueries/get_target_from_process_chain.sql) | Lists process-chain targets and their DTP/ADSO target characteristics |
-
-### Using the SQL scripts
-
-1. Open a script in SAP HANA Studio, HANA Cockpit, HANA DB Explorer, or another
-   HANA-compatible SQL client.
-2. Replace the example procedure parameters in the `CALL` statement.
-3. Review and, when necessary, adjust the `SAPHANADB` schema qualification for
-   the target system.
-4. Execute the procedure or query against a non-production system first.
-
-Example parameter placeholders from the scripts include process-chain IDs,
-transport request numbers, InfoArea names, and date values in `YYYYMMDD`
-format.
-
-> [!WARNING]
-> These scripts are environment-specific. Table and view availability,
-> authorization, schema names, object naming, and BW configuration may differ
-> between systems. Some example calls contain angle-bracket placeholders or
-> organization-specific identifiers and must be changed before use.
-
-## PowerShell utility
-
-### Lowercase
-
-[`Lowercase.ps1`](./Powershell/Lowercase.ps1) renames files under a directory so
-their names use lowercase characters. It supports recursive processing, preview
-mode, collision detection, and restoration if renaming fails.
-
-Run it from PowerShell:
-
-```powershell
-# Preview top-level file renames
-.\Powershell\Lowercase.ps1 -Path "C:\MyFolder" -WhatIf
-
-# Rename top-level files
-.\Powershell\Lowercase.ps1 -Path "C:\MyFolder"
-
-# Include subdirectories
-.\Powershell\Lowercase.ps1 -Path "C:\MyFolder" -Recurse
+```text
+BW-HANA-sql-toolkits/
+├── TechnicalQueries/
+│   ├── sap bw/
+│   │   ├── architecture/
+│   │   ├── process chains/
+│   │   └── transport requests/
+│   └── sap hana/
+├── Python/
+├── Powershell/
+├── Regex/
+└── Apps/
+    └── Notepad++ with black theme and cds view/
 ```
 
-If execution policy prevents the script from running, use an appropriately
-approved PowerShell policy or launch only after reviewing the script locally.
+### TechnicalQueries
 
-## SQL regex
+The SQL toolkit is organized by SAP platform and functional area. SAP BW scripts
+cover architecture, process chains, and transport requests. SAP HANA scripts
+cover object metadata, table generation, script generation, and DSO-related
+inspection. These scripts typically read SAP system metadata and may require
+schema-specific adjustments.
 
-[`SQL_REGEX.txt`](./Regex/SQL_REGEX.txt) contains a regular expression with
-SQL keywords for editor syntax highlighting or search. Import or adapt it to
-the regex flavor supported by the target editor.
+### Python
 
-## Notepad++ setup
+Contains notebook utilities for transforming SAP outputs into formats suitable
+for reporting or further processing.
 
-The `Apps/Notepad++ with black theme and cds view` directory contains a
-Notepad++ installation, configuration files, plugins, themes, and editor
-resources for Windows.
+### Powershell
 
-This is an application bundle rather than source code. On Windows, the existing
-`NOTEPAD+++.exe` entry point can be used directly from the directory, while
-portable plugins and XML configuration are already stored under the same
-folder.
+Contains Windows automation utilities for file and workspace maintenance.
+
+### Regex
+
+Contains reusable regular expressions for SQL keyword recognition and editor
+configuration.
+
+### Apps
+
+Contains a portable, preconfigured Notepad++ installation with plugins, themes,
+autocompletion data, and customization for SQL/CDS-oriented work.
+
+## Main functions
+
+- Inspect SAP BW and SAP HANA metadata.
+- Navigate process-chain structures and identify process-chain targets and logs.
+- Trace BW objects through InfoAreas and transport requests.
+- Generate SAP HANA SQL, DDL, and supporting inspection results.
+- Convert exported SAP BEx HTML documentation into a structured JSON tree.
+- Automate Windows filename normalization.
+- Provide SQL editing aids and a ready-to-use editor environment.
+
+## Typical usage
+
+### SAP HANA and SAP BW queries
+
+Open a SQL script in a HANA-compatible client, review the procedure parameters
+and sample `CALL` statements, and replace placeholders with values from the
+target system. Schema names, SAP system tables, object names, permissions, and
+available metadata views can differ between environments.
+
+Test scripts and procedures on a development or test system before using them
+against production data.
+
+### Python notebooks
+
+Open the notebooks in Jupyter or a compatible notebook environment. Update any
+local source paths and export destinations, then run the cells to transform the
+SAP input files.
+
+### PowerShell utilities
+
+Run the utilities from PowerShell after reviewing their parameters. Destructive
+or renaming operations should be tested with a preview mode or on a copy of the
+data when the utility supports it.
+
+### Editor resources
+
+Use the Notepad++ bundle on Windows to retain the repository's configured editor
+themes, plugins, syntax resources, and workspace settings. The regex resource
+can be imported or adapted to the syntax or search feature supported by the
+editor.
 
 ## Prerequisites
 
-- SAP HANA or SAP BW access for the SQL scripts
-- Appropriate read permissions for the BW metadata tables and views
-- PowerShell 5.1 or newer for `Lowercase.ps1`
-- Windows for the bundled Notepad++ application
+- SAP HANA or SAP BW access for the technical SQL resources.
+- Permissions to read the relevant SAP metadata tables and views.
+- A HANA-compatible SQL client for running and maintaining SQLScript files.
+- Python and Jupyter for notebook utilities.
+- PowerShell for Windows automation scripts.
+- Windows for the bundled Notepad++ application.
+
+## Environment considerations
+
+This repository contains examples and utilities that may include system-specific
+paths, schemas, object names, or placeholders. Before execution:
+
+- Replace organization-specific values and placeholders.
+- Confirm SAP HANA, SAP BW, and metadata object compatibility.
+- Remove or avoid credentials and confidential system information.
+- Review SQL and renaming operations before applying them to live data.
+- Keep environment-specific examples separate from reusable logic.
 
 ## Contributing
 
-Contributions are welcome:
-
-1. Keep organization-specific system values and credentials out of scripts.
-2. Replace real object names and IDs with clearly marked placeholders.
-3. Note the SAP HANA/BW versions and features required by a new query.
-4. Preserve the existing directory structure:
-   - SQL scripts: `TechnicalQueries/`
-   - PowerShell: `Powershell/`
-   - Editor regex/resources: `Regex/`
+Keep additions reusable and clearly categorized. Place SAP queries under
+`TechnicalQueries`, automation under `Powershell`, conversion work under
+`Python`, editor patterns under `Regex`, and preconfigured editor applications
+under `Apps`. Document required SAP versions, permissions, and dependencies at
+the repository level rather than listing implementation details for every file.
