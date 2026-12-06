@@ -1,6 +1,6 @@
 ## **REGEX**
 
-### **BW**
+### **SAP BW**
 
 #### But : Normaliser les champs (/BIC/).
 
@@ -9,34 +9,28 @@
 ```powershell
 ^([A-Z0-9_/]+)\s+type.*$
 ```
-
-Remplacer par
-
-```plaintext
+ 
+```powershell
 \1
 ```
 
 ##### Lowercase all
 
-```javascript
+```powershell
 (/bic/\w+)
 ```
-
-Remplacer par
-
-```php
+ 
+```powershell
 "\U$1"
 ```
 
 ##### No lowercase
 
-```ruby
+```powershell
 ^(/BIC/.*)$
 ```
-
-Remplacer par
-
-```csharp
+ 
+```powershell
 "\1"
 ```
 
@@ -45,20 +39,16 @@ Remplacer par
 ```powershell
 ^([^/\r\n][^\r\n]*)$
 ```
-
-Remplacer par
-
-```csharp
+ 
+```powershell
 a.\1 as \1,
 ```
-
-```javascript
+Autre
+```powershell
 ^(/BIC/[^\r\n]+)$
 ```
-
-Remplacer par
-
-```csharp
+ 
+```powershell
 a."\1" as "\1",
 ```
 
@@ -71,25 +61,21 @@ a."\1" as "\1",
 
 #### Étape 1 — Enlever les guillemets + passer en minuscule (non numériques)
 
-```css
+```powershell
 "([A-Za-z_][A-Za-z0-9_]*)"
 ```
-
-Remplacer par
-
-```plaintext
+ 
+```powershell
 \L\1\E
 ```
 
 #### Étape 2 — Nettoyer les cas avec virgule
 
-```css
+```powershell
 "([A-Za-z_][A-Za-z0-9_]*)",
 ```
-
-Remplacer par
-
-```plaintext
+ 
+```powershell
 \L\1\E,
 ```
 
@@ -97,65 +83,53 @@ Remplacer par
 
 #### But : Ajouter les alias pour chaque champ
 
-```ruby
+```powershell
 (a\.("[^"]+?"|\w+))\s+=\s+b\.
 ```
-
-Remplacer par
-
+ 
 ```powershell
 $1 = b.$2
 ```
-
-```ruby
+Autre
+```powershell
 a\.(("[^"] +?"|\w+))
 ```
-
-Remplacer par
-
+ 
 ```powershell
 (a.$1 - b.$1) $1
 ```
 
 #### But : Met en majuscules tous les champs "/BIC/"
 
-```javascript
+```powershell
 (/BIC/\w+)
 ```
-
-Remplacer par
-
-```javascript
+ Sans guillemets
+```powershell
 \U$1
 ```
-
-Remplacer par
-
-```php
+ Avec guillemets
+```powershell
 "\U$1"
 ```
 
 #### But : Met en majuscules tous les mots entre ''
 
-```php
+```powershell
 '([^']*)'
 ```
-
-Remplacer par
-
+ 
 ```rust
 '\U$1\E'
 ```
 
 #### But : Met en majuscules tous les premiers mots après .
 
-```css
+```powershell
 \.([a-zA-Z]+)
 ```
-
-Remplacer par
-
-```javascript
+ 
+```powershell
 .\U$1
 ```
 
@@ -171,7 +145,7 @@ How to (OneNote / regex remplacement) :
 
 Rechercher
 
-```plaintext
+```powershell
 \b(select|from|where|insert|desc|into|values|substring|count|first_value|lower|update|sum|set|delete|merge|using|on|join|
 inner|left|right|full|outer|cross|as|distinct|group|by|order|having|limit|offset|union|all|exists|in|between|like|is|null|
 not|and|or|case|when|then|else|end|create|alter|drop|truncate|table|view|index|sequence|procedure|function|trigger|
@@ -183,15 +157,13 @@ trim|lead|current_date|execute|invoker|immediate|avg|nvarchar|integer|convert_cu
 target_unit|reference_date|client|resignal)\b
 ```
 
-Remplacer
-
-```javascript
+```powershell
 \U$1
 ```
 
 Rechercher
 
-```plaintext
+```powershell
 \b(SELECT|FROM|WHERE|INSERT|DESC|INTO|VALUES|SUBSTRING|COUNT|FIRST_VALUE|LOWER|UPDATE|SUM|SET|DELETE|MERGE|USING|ON|JOIN|
 INNER|LEFT|RIGHT|FULL|OUTER|CROSS|AS|DISTINCT|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|UNION|ALL|EXISTS|IN|BETWEEN|LIKE|IS|NULL|
 NOT|AND|OR|CASE|WHEN|THEN|ELSE|END|CREATE|ALTER|DROP|TRUNCATE|TABLE|VIEW|INDEX|SEQUENCE|PROCEDURE|FUNCTION|TRIGGER|
@@ -203,9 +175,7 @@ TRIM|LEAD|CURRENT_DATE|EXECUTE|INVOKER|IMMEDIATE|AVG|NVARCHAR|INTEGER|CONVERT_CU
 TARGET_UNIT|REFERENCE_DATE|CLIENT|RESIGNAL)\b
 ```
 
-Remplacer
-
-```javascript
+```powershell
 \L$1
 ```
 
@@ -221,13 +191,13 @@ How to (remplacement regex) :
 
 Rechercher
 
-```plaintext
+```powershell
 "([^"]+)"
 ```
 
 Remplacer 
 
-```php
+```powershell
 a."\1" - b."\1" AS "\1"
 ```
 
@@ -245,34 +215,28 @@ How to (regex remplacement) :
 ```powershell
 ^\s*([^ ]+)\s+type.*$
 ```
-
-Remplacer
-
-```plaintext
+ 
+```powershell
 \1
 ```
 
 2.  Mettre en minuscule les lignes NON /BIC/
 
-```ruby
+```powershell
 ^(?!/BIC/)(.+)$
 ```
-
-Remplacer
-
-```plaintext
+ 
+```powershell
 \L\1
 ```
 
 3.  Ajouter des guillemets aux lignes /BIC/
 
-```plaintext
+```powershell
 ^(/BIC/.*)$
 ```
-
-Remplacer
-
-```plaintext
+ 
+```powershell
 "\1"
 ```
 
@@ -281,10 +245,8 @@ Remplacer
 ```powershell
 ^(\/BIC\/.*)|(.+)$
 ```
-
-Remplacer
-
-```plaintext
+ 
+```powershell
 1"\1":\L\2)
 ```
 
@@ -332,7 +294,7 @@ Explication
 Exemple  
 Avant :
 
-```plaintext
+```powershell
 ligne1
 ligne2
 ligne3
@@ -340,7 +302,7 @@ ligne3
 
 Remplacer $ par ; donne :
 
-```plaintext
+```powershell
 ligne1;
 ligne2;
 ligne3;
