@@ -8,7 +8,7 @@ WITH _Parameters AS (
 	FROM DUMMY
 ),
 _ColumnList AS (
-	-- Colonnes si l'objet est une vue (vue HANA externe du CompositeProvider)
+	-- Columns if the object is a view (external HANA view of the CompositeProvider)
 	SELECT 
 		c.SCHEMA_NAME, c.VIEW_NAME AS OBJECT_NAME, c.COLUMN_NAME,
 		c.POSITION, c.DATA_TYPE_NAME
@@ -17,7 +17,7 @@ _ColumnList AS (
 		ON c.SCHEMA_NAME = p.TARGET_SCHEMA
 		AND c.VIEW_NAME  = p.TARGET_OBJECT
 	UNION ALL
-	-- Colonnes si l'objet est une table
+	-- Columns if the object is a table
 	SELECT 
 		c.SCHEMA_NAME, c.TABLE_NAME, c.COLUMN_NAME,
 		c.POSITION, c.DATA_TYPE_NAME
@@ -30,12 +30,12 @@ _ClassifiedColumn AS (
 	SELECT 
 		c.*, o.IOBJTP,
 		CASE
-			-- Colonne déjà préfixée (ex. calculation view) : on garde son préfixe
+			-- Column already prefixed (e.g. calculation view): keep its prefix
 			WHEN c.COLUMN_NAME LIKE_REGEXPR '^[DM]_' THEN ''
-			WHEN o.IOBJTP = 'KYF' THEN 'M_'  -- ratio BW
-			WHEN o.IOBJTP = 'UNI' THEN 'D_'  -- unité / devise
-			WHEN o.IOBJTP IN ('CHA', 'TIM') THEN 'D_'  -- caractéristique / temps
-			-- Champ ad hoc sans InfoObjet : repli sur le type de données
+			WHEN o.IOBJTP = 'KYF' THEN 'M_'  -- BW key figure
+			WHEN o.IOBJTP = 'UNI' THEN 'D_'  -- unit / currency
+			WHEN o.IOBJTP IN ('CHA', 'TIM') THEN 'D_'  -- characteristic / time
+			-- Ad hoc field without an InfoObject: fall back to the data type
 			WHEN c.DATA_TYPE_NAME IN ('DECIMAL', 'SMALLDECIMAL', 'DOUBLE', 'REAL',
 			'INTEGER', 'BIGINT', 'SMALLINT', 'TINYINT') THEN 'M_' 
 			ELSE 'D_'
@@ -73,7 +73,7 @@ SELECT
 	'SELECT' || CHAR(10) ||
 	STRING_AGG(
 		CASE
-			WHEN COLUMN_NAME = ALIAS_NAME THEN '	' || p.PREFIX || '.' || COLUMN_NAME || ' AS ' || ALIAS_NAME  -- nom déjà propre : pas de guillemets
+			WHEN COLUMN_NAME = ALIAS_NAME THEN '	' || p.PREFIX || '.' || COLUMN_NAME || ' AS ' || ALIAS_NAME  -- name already clean: no quotes
 			ELSE '	' || p.PREFIX || '."' || COLUMN_NAME || '" AS ' || ALIAS_NAME
 		END ||
 		CASE WHEN NB_SAME_ALIAS > 1 THEN ' /* ALIAS DUPLICATED */' ELSE '' END,
